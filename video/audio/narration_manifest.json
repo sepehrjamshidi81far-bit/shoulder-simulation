@@ -1,0 +1,50 @@
+{
+  "incident": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/incident_+0.mp3",
+    "rate": 0,
+    "duration": 6.48,
+    "target": 9.2
+  },
+  "load": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/load_+18.mp3",
+    "rate": 18,
+    "duration": 12.768,
+    "target": 13.2
+  },
+  "bottom": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/bottom_+8.mp3",
+    "rate": 8,
+    "duration": 11.256,
+    "target": 11.2
+  },
+  "failure": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/failure_+12.mp3",
+    "rate": 12,
+    "duration": 16.656,
+    "target": 17.2
+  },
+  "warning": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/warning_+20.mp3",
+    "rate": 20,
+    "duration": 12.672,
+    "target": 11.2
+  },
+  "anatomy": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/anatomy_+13.mp3",
+    "rate": 13,
+    "duration": 15.264,
+    "target": 17.2
+  },
+  "fix": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/fix_+5.mp3",
+    "rate": 5,
+    "duration": 16.776,
+    "target": 17.2
+  },
+  "now": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/now_+20.mp3",
+    "rate": 20,
+    "duration": 16.848,
+    "target": 14.2
+  }
+}

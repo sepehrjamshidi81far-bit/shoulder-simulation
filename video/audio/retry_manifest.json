@@ -1,0 +1,22 @@
+{
+  "load": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/load_v2_+16.mp3",
+    "rate": 16,
+    "duration": 12.6
+  },
+  "warning": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/warning_v2_+10.mp3",
+    "rate": 10,
+    "duration": 10.344
+  },
+  "anatomy": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/anatomy_v2_+8.mp3",
+    "rate": 8,
+    "duration": 16.056
+  },
+  "now": {
+    "path": "/home/sepehr/Downloads/shoulder-sumilation/video/audio/now_v2_+22.mp3",
+    "rate": 22,
+    "duration": 14.16
+  }
+}

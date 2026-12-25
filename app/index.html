@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04070c" />
+    <meta name="description" content="An interactive biomechanical reconstruction of a shoulder injury during a muscle-up." />
+    <title>Shoulder Incident — Muscle-Up Reconstruction</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23060b12' stroke='%237adcf6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff5c3a'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div id="pain-vignette"></div>
+      <div id="cut-flash"></div>
+      <div id="pain-flash"></div>
+      <div id="vignette"></div>
+      <div id="grain"></div>
+      <div id="annotations"></div>
+      <div id="loading">
+        <div class="load-mark"></div>
+        <div class="load-title">Shoulder Incident</div>
+        <div class="load-text">Preparing anatomical reconstruction…</div>
+      </div>
+
+      <div id="ui">
+        <header id="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity=".55" />
+                <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="1.3" opacity=".9" />
+                <path d="M8 29c7-10 17-15 25-18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <circle cx="22.5" cy="18.5" r="2.2" fill="#ff6a47" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">SHOULDER <span>/</span> INCIDENT</div>
+              <div class="brand-sub">Biomechanical reconstruction · Case 01</div>
+            </div>
+          </div>
+          <div class="topbar-center">
+            <span class="live-dot"></span>
+            <span>MUSCLE-UP FAILURE</span>
+            <span class="sep">·</span>
+            <span>RIGHT SHOULDER</span>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-anatomy-jump" class="top-btn">Anatomy</button>
+            <button id="btn-clinical" class="top-btn primary">Clinical read</button>
+          </div>
+        </header>
+
+        <aside id="narrative" class="panel">
+          <div class="narrative-top">
+            <span id="chapter-num" class="chapter-num">01</span>
+            <span class="chapter-of">/ <span id="chapter-total">08</span></span>
+            <span class="rule"></span>
+            <span id="chapter-kicker" class="eyebrow">CASE 01 · RIGHT SHOULDER</span>
+          </div>
+          <h1 id="chapter-title">The incident</h1>
+          <p id="chapter-body"></p>
+          <ul id="chapter-points" class="points"></ul>
+          <div class="beat-row">
+            <div id="beat-dots" class="beat-dots"></div>
+            <span class="beat-caption" id="beat-caption">Chapter 01</span>
+          </div>
+        </aside>
+
+        <aside id="metrics" class="panel">
+          <div class="panel-head">
+            <span class="panel-title">MODELLED LOAD</span>
+            <span class="sim-pill"><i></i>SIM</span>
+          </div>
+          <div class="metrics-list">
+            <div class="metric" data-key="supraspinatus">
+              <div class="metric-top"><span>Supraspinatus</span><span class="metric-val" data-val>0</span></div>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="metric" data-key="biceps">
+              <div class="metric-top"><span>Long-head biceps</span><span class="metric-val" data-val>0</span></div>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="metric" data-key="labrum">
+              <div class="metric-top"><span>Labral shear</span><span class="metric-val" data-val>0</span></div>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="metric" data-key="cuff">
+              <div class="metric-top"><span>Rotator-cuff fatigue</span><span class="metric-val" data-val>0</span></div>
+              <div class="bar"><i></i></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-head"><span>Session load</span><span class="chart-legend">
+              <i class="lg orange"></i>Supraspinatus <i class="lg cyan"></i>Biceps <i class="lg red"></i>Labrum <i class="lg white"></i>Pain
+            </span></div>
+            <canvas id="load-chart"></canvas>
+          </div>
+          <div class="structures">
+            <div class="subhead">Structures involved</div>
+            <div class="chips">
+              <button class="chip" data-structure="supraspinatus">Supraspinatus</button>
+              <button class="chip" data-structure="biceps">Long-head biceps</button>
+              <button class="chip" data-structure="labrum">Superior labrum</button>
+              <button class="chip" data-structure="bursa">Subacromial bursa</button>
+              <button class="chip" data-structure="cuff">Rotator cuff</button>
+            </div>
+          </div>
+          <div id="exercise-extra" class="exercise-extra"></div>
+          <p class="panel-note">Illustrative load index, 0–100. Not a clinical measurement.</p>
+        </aside>
+
+        <div id="view-badge" class="view-badge"><span class="badge-dot"></span><span id="view-badge-text">EXTERNAL VIEW</span></div>
+
+        <footer id="controls">
+          <div class="rail-wrap">
+            <div id="rail" class="rail" aria-label="Timeline"></div>
+          </div>
+          <div class="transport">
+            <button id="btn-play" class="play-btn" aria-label="Play / pause">
+              <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" /></svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /></svg>
+            </button>
+            <div class="timecode"><span id="time-current">00:00</span><span class="slash">/</span><span id="time-total">01:57</span></div>
+            <div class="hint">Drag the timeline to scrub · Space to play</div>
+            <div class="transport-right">
+              <button id="btn-speed" class="ghost-btn" title="Playback speed">1×</button>
+              <button id="btn-camera" class="ghost-btn camera-on" title="Auto camera / free orbit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="13" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Auto camera</span>
+              </button>
+            </div>
+          </div>
+          <div class="footer-note">
+            <span>Illustrative reconstruction · not a diagnosis</span>
+            <button id="btn-about" class="text-btn">About & credits</button>
+          </div>
+        </footer>
+      </div>
+
+      <div id="drawer-backdrop"></div>
+      <aside id="drawer" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <div class="eyebrow" id="drawer-kicker">CLINICAL READ</div>
+            <h2 id="drawer-title">What this might be</h2>
+          </div>
+          <button id="btn-drawer-close" class="close-btn" aria-label="Close">×</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

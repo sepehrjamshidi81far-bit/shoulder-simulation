@@ -1,0 +1,42 @@
+[
+  {
+    "chapter": "incident",
+    "start": 0.25,
+    "dur": 6.48
+  },
+  {
+    "chapter": "load",
+    "start": 10.25,
+    "dur": 12.6
+  },
+  {
+    "chapter": "bottom",
+    "start": 24.25,
+    "dur": 11.256
+  },
+  {
+    "chapter": "failure",
+    "start": 36.25,
+    "dur": 16.656
+  },
+  {
+    "chapter": "warning",
+    "start": 54.25,
+    "dur": 10.344
+  },
+  {
+    "chapter": "anatomy",
+    "start": 66.25,
+    "dur": 16.056
+  },
+  {
+    "chapter": "fix",
+    "start": 84.25,
+    "dur": 16.776
+  },
+  {
+    "chapter": "now",
+    "start": 102.25,
+    "dur": 13.752
+  }
+]
